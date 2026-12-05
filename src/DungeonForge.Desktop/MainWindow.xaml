@@ -1,0 +1,204 @@
+<Window x:Class="DungeonForge.Desktop.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="DungeonForge AI" Width="1220" Height="840" MinWidth="920" MinHeight="690"
+ Background="#171618" Foreground="#ECE5D8" FontFamily="Segoe UI" FontSize="14"
+ WindowStartupLocation="CenterScreen" Loaded="WindowLoaded" Closing="WindowClosing">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#D0AB6C"/>
+   <Setter Property="Foreground" Value="#201B16"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="12,7"/>
+   <Setter Property="Margin" Value="0,0,8,0"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="#171618"/>
+   <Setter Property="Foreground" Value="#ECE5D8"/>
+   <Setter Property="BorderBrush" Value="#55463B"/>
+   <Setter Property="Padding" Value="7"/>
+   <Setter Property="Margin" Value="0,4,0,12"/>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Margin" Value="0,4,0,12"/>
+   <Setter Property="Padding" Value="5"/>
+  </Style>
+  <Style TargetType="ListBox">
+   <Setter Property="Background" Value="#201D20"/>
+   <Setter Property="Foreground" Value="#ECE5D8"/>
+   <Setter Property="BorderBrush" Value="#55463B"/>
+   <Setter Property="Padding" Value="5"/>
+  </Style>
+  <Style x:Key="Heading" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#D0AB6C"/>
+   <Setter Property="FontSize" Value="17"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Margin" Value="0,0,0,9"/>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="22">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,17" LastChildFill="False">
+   <StackPanel DockPanel.Dock="Left">
+    <TextBlock Text="DungeonForge AI" FontFamily="Georgia" FontSize="34" Foreground="#E9C78B"/>
+    <TextBlock Text="Collaborative D&amp;D adventure studio" Foreground="#B5A899" Margin="1,4,0,0"/>
+   </StackPanel>
+   <TextBlock DockPanel.Dock="Right" Text="LOCAL WORKSPACE" Foreground="#D0AB6C" VerticalAlignment="Center" FontWeight="SemiBold"/>
+  </DockPanel>
+
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="325"/><ColumnDefinition Width="15"/><ColumnDefinition Width="*"/>
+   </Grid.ColumnDefinitions>
+   <Border Background="#242124" BorderBrush="#463B34" BorderThickness="1" CornerRadius="6">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="15">
+      <StackPanel IsEnabled="{Binding CanConfigure}">
+       <TextBlock Text="New adventure" Style="{StaticResource Heading}"/>
+       <TextBlock Text="Title (optional)"/>
+       <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"/>
+       <Grid>
+        <Grid.ColumnDefinitions>
+         <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+         <TextBlock Text="Starting level"/>
+         <ComboBox ItemsSource="{Binding PartyLevels}" SelectedItem="{Binding PartyLevel}" AutomationProperties.Name="Starting character level (5e)" ToolTip="Starting character level from 1 to 20"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+         <TextBlock Text="Party size"/>
+         <ComboBox ItemsSource="{Binding PartySizes}" SelectedItem="{Binding PartySize}" AutomationProperties.Name="Party size" ToolTip="Number of characters from 1 to 8"/>
+        </StackPanel>
+       </Grid>
+       <TextBlock Text="Creative seeds"/>
+       <TextBlock Text="One per line. Use + for required seeds and a hyphen (-) for exclusions." Foreground="#C7B9A7"
+          TextWrapping="Wrap" Margin="0,4,0,0" FontSize="12"/>
+       <TextBox Text="{Binding Seeds, UpdateSourceTrigger=PropertyChanged}" Height="97" AcceptsReturn="True"
+          VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+       <TextBlock Text="Concept candidates"/>
+       <ComboBox ItemsSource="{Binding ConceptCounts}" SelectedItem="{Binding ConceptCount}"/>
+       <TextBlock Text="Module challenge" FontWeight="SemiBold"/>
+       <TextBlock Text="0 · Child’s play     10 · Einstein" Foreground="#C7B9A7" FontSize="12" Margin="0,3,0,7"/>
+       <Grid Margin="0,0,0,12">
+        <Grid.ColumnDefinitions>
+         <ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+         <DockPanel>
+          <TextBlock DockPanel.Dock="Right" Text="{Binding MinimumChallenge}" Foreground="#D0AB6C"/>
+          <TextBlock Text="Lower challenge"/>
+         </DockPanel>
+         <Slider Minimum="0" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True"
+            Value="{Binding MinimumChallenge, Mode=TwoWay}" AutomationProperties.Name="Lower challenge" Margin="0,3,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+         <DockPanel>
+          <TextBlock DockPanel.Dock="Right" Text="{Binding MaximumChallenge}" Foreground="#D0AB6C"/>
+          <TextBlock Text="Upper challenge"/>
+         </DockPanel>
+         <Slider Minimum="0" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True"
+            Value="{Binding MaximumChallenge, Mode=TwoWay}" AutomationProperties.Name="Upper challenge" Margin="0,3,0,0"/>
+        </StackPanel>
+       </Grid>
+       <TextBlock Text="Local AI provider"/>
+       <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}"/>
+       <TextBlock Text="Endpoint"/>
+       <TextBox Text="{Binding Endpoint, UpdateSourceTrigger=PropertyChanged}"/>
+       <TextBlock Text="Model"/>
+       <ComboBox ItemsSource="{Binding Models}" IsEditable="True" Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}"/>
+       <Expander Header="Advanced model settings" Foreground="#C7B9A7" Margin="0,0,0,10">
+        <StackPanel Margin="8,6,0,0">
+         <StackPanel IsEnabled="{Binding AllowsContextBudget}">
+          <TextBlock Text="Ollama context window (tokens)"/>
+          <ComboBox ItemsSource="{Binding ContextBudgets}" SelectedItem="{Binding ContextBudget}"/>
+         </StackPanel>
+         <TextBlock Text="Reasoning effort (optional)"/>
+         <TextBox Text="{Binding ReasoningEffort, UpdateSourceTrigger=PropertyChanged}"
+          ToolTip="Leave blank for the adapter default, or enter a model-supported value such as none."/>
+        </StackPanel>
+       </Expander>
+       <TextBlock Text="Package target (minutes)"/>
+       <TextBox Text="{Binding TargetMinutes, UpdateSourceTrigger=PropertyChanged}"/>
+       <CheckBox Content="Include ComfyUI artwork" IsChecked="{Binding IncludeArtwork}" Foreground="#C7B9A7" Margin="0,0,0,8"/>
+       <WrapPanel Margin="0,2,0,18">
+        <Button Content="Discover models" Command="{Binding Discover}"/>
+        <Button Content="Generate" Command="{Binding Start}"/>
+        <Button Content="Generate Package" Command="{Binding GeneratePackage}"/>
+       </WrapPanel>
+       <TextBlock Text="Adventure library" Style="{StaticResource Heading}"/>
+       <ListBox ItemsSource="{Binding Library}" SelectedItem="{Binding SelectedAdventure}" Height="105">
+        <ListBox.ItemTemplate>
+         <DataTemplate>
+          <StackPanel Margin="2,2,2,4">
+           <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+           <TextBlock Text="{Binding Created.LocalDateTime, StringFormat={}{0:g}}" Foreground="#B5A899" FontSize="11"/>
+           <TextBlock Foreground="#B5A899" FontSize="11">
+            <TextBlock.Text>
+             <MultiBinding StringFormat="Level {2} · Party of {3} · Challenge {0}–{1}">
+              <Binding Path="MinimumChallenge"/><Binding Path="MaximumChallenge"/>
+              <Binding Path="PartyLevel"/><Binding Path="PartySize"/>
+             </MultiBinding>
+            </TextBlock.Text>
+           </TextBlock>
+          </StackPanel>
+         </DataTemplate>
+        </ListBox.ItemTemplate>
+       </ListBox>
+       <WrapPanel Margin="0,7,0,0">
+        <Button Content="GM PDF" Command="{Binding ExportGameMaster}"/>
+        <Button Content="Player PDF" Command="{Binding ExportPlayer}"/>
+        <Button Content="Resume Package" Command="{Binding RetryPackage}"/>
+        <Button Content="Story Bible" Command="{Binding OpenStoryBible}"/>
+        <Button Content="Open Package PDF" Command="{Binding OpenPackage}"/>
+        <Button Content="Open Audio" Command="{Binding OpenAudio}"/>
+       </WrapPanel>
+       <Button Content="Publication extras…" Command="{Binding SetPublication}" HorizontalAlignment="Left" Margin="0,7,0,0"/>
+      </StackPanel>
+      <TextBlock Text="{Binding Hardware}" TextWrapping="Wrap" Foreground="#C7B9A7" FontSize="12" Margin="0,16,0,0"/>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+
+   <Grid Grid.Column="2">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="150"/></Grid.RowDefinitions>
+    <Border Background="#242124" BorderBrush="#463B34" BorderThickness="1" CornerRadius="6" Padding="15">
+     <DockPanel>
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="15,0,0,0">
+       <Button Content="Pause" Command="{Binding Pause}"/>
+       <Button Content="Resume" Command="{Binding Resume}" Margin="0"/>
+      </StackPanel>
+      <StackPanel>
+       <TextBlock Text="{Binding ProgressText}" Foreground="#D0AB6C" FontWeight="SemiBold"/>
+       <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent, Mode=OneWay}" Height="8" Margin="0,8,0,0"
+          Background="#171618" Foreground="#D0AB6C" BorderThickness="0"/>
+      </StackPanel>
+     </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Background="#242124" BorderBrush="#463B34" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,12">
+     <DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="Story bible and drafts" Style="{StaticResource Heading}"/>
+      <ListBox DockPanel.Dock="Left" ItemsSource="{Binding Artifacts}" SelectedItem="{Binding SelectedArtifact}"
+       DisplayMemberPath="Name" Width="130" Margin="0,0,10,0"/>
+      <TextBox Text="{Binding SelectedArtifact.Content, Mode=OneWay}" IsReadOnly="True"
+       Background="#F5E8D2" Foreground="#27201A" FontFamily="Georgia" FontSize="15"
+       TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="13" Margin="0"/>
+     </DockPanel>
+    </Border>
+    <Border Grid.Row="2" Background="#242124" BorderBrush="#463B34" BorderThickness="1" CornerRadius="6" Padding="15">
+     <DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="Agent activity" Style="{StaticResource Heading}"/>
+      <ListBox ItemsSource="{Binding Activity}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+       <ListBox.ItemTemplate>
+        <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="2" FontSize="12"/></DataTemplate>
+       </ListBox.ItemTemplate>
+      </ListBox>
+     </DockPanel>
+    </Border>
+   </Grid>
+  </Grid>
+  <TextBlock Grid.Row="2" Text="{Binding Status}" TextWrapping="Wrap" Foreground="#D0AB6C" Margin="0,12,0,0"/>
+ </Grid>
+</Window>

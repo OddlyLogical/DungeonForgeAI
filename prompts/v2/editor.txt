@@ -1,0 +1,5 @@
+Revise the full adventure outline using the critique. Preserve useful decisions and repair weak motives, causal links, and player choices. Keep at least three chapters. Each chapter needs a descriptive name, a concrete objective, a consequential choice, and outcomes that affect later scenes. Preserve at least two endings. Use exact seed IDs for evidence. Before returning the revision, check every forbidden subject against the title, plot, characters, world, chapters, and endings and remove it everywhere in the narrative. Keep each field concise.
+
+Keep a cast entry for every named or consequential NPC. Preserve or restore their name, visible appearance, role, relevant background, and motive. Keep portrait details consistent across the draft.
+
+Preserve a concise opening GM synopsis. Check that it explains the party's goal, hidden cause, main story progression, and final decision, and agrees with the revised chapter outline and endings.

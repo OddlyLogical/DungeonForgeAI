@@ -1,0 +1,205 @@
+{
+  "coverImage": "monastery-cover.png",
+  "encounterIllustrations": [
+    {
+      "chapter": 1,
+      "encounter": 2,
+      "image": "monastery-guardian.png"
+    },
+    {
+      "chapter": 2,
+      "encounter": 1,
+      "image": "monastery-hall-of-echoes.png"
+    },
+    {
+      "chapter": 4,
+      "encounter": 2,
+      "image": "monastery-reliquary.png"
+    }
+  ],
+  "gameMasterNotes": [
+    "If the party cannot defeat the cursed guardian in Chapter 1, they can retreat through a narrow side passage. A damaged copy of the route is scratched into a wall. The party loses time and the guardian alerts Aldric, but the essential lead remains available. Use this route in place of any draft wording that traps the party.",
+    "If the party defeated the guardian, portray later appearances as echoes of its curse. At the end of The Veil of Names, record whether the party prepares to open or destroy the reliquary. Resolve that commitment in The Last Echo.",
+    "If the check in Chapter 2 fails, the echoes repeat the essential clue as the relic reacts. The passage opens, but the necromancer notices the party. Carry that awareness forward."
+  ],
+  "player": {
+    "opening": "At dusk, your party reaches an abandoned monastery at the edge of a pine forest. A worn mural covers the entrance arch. Off to your right, fresh tracks mark a trail of disturbed earth.",
+    "observations": [
+      {
+        "place": "Entrance arch",
+        "text": "Beneath the moss, a carved crown marks a path into the courtyard. A broken chain marks a path descending beside the monastery wall."
+      },
+      {
+        "place": "Lower path",
+        "text": "The ground is damp and disturbed. Something scrapes against stone farther down the trail, then falls quiet."
+      }
+    ],
+    "map": {
+      "title": "Monastery approach",
+      "image": "monastery-entrance-player.png",
+      "keys": [
+        {
+          "marker": "A",
+          "name": "Entrance arch",
+          "description": "The crown and broken chain on the mural indicate two ways into the ruins."
+        },
+        {
+          "marker": "B",
+          "name": "Courtyard gate",
+          "description": "A stone path climbs from the arch to the courtyard."
+        },
+        {
+          "marker": "C",
+          "name": "Lower path",
+          "description": "Footprints run along the outside wall. The path bends out of view."
+        }
+      ]
+    }
+  },
+  "gameMasterMap": {
+    "title": "Monastery approach map",
+    "image": "monastery-entrance-gm.png",
+    "keys": [
+      {
+        "marker": "A",
+        "name": "Entrance arch",
+        "description": "The crown and broken chain on the mural indicate two ways into the ruins."
+      },
+      {
+        "marker": "B",
+        "name": "Courtyard gate",
+        "description": "A stone path climbs from the arch to the courtyard."
+      },
+      {
+        "marker": "C",
+        "name": "Lower path",
+        "description": "Footprints run along the outside wall. The path bends out of view."
+      },
+      {
+        "marker": "D",
+        "name": "Guardian",
+        "description": "Encounter 2. Reveal the figure around the bend. The loose stone holds Aldric’s sketch. Use the encounter notes for conversation, fighting, and the seal offer."
+      },
+      {
+        "marker": "E",
+        "name": "Concealed chamber",
+        "description": "Encounter 1. The mural route reveals the hidden opening from the courtyard. Inside is the map that points toward the artifact."
+      },
+      {
+        "marker": "F",
+        "name": "Side passage",
+        "description": "Fallback if the guardian drives the party back. The side passage yields a damaged route scratched into the stone. The detour costs time and the guardian alerts Aldric."
+      },
+      {
+        "marker": "G",
+        "name": "Lower gate",
+        "description": "The square recess takes the broken-chain iron seal. The gate rim gives the orientation clue. See the Guardian encounter for the difficulty variants."
+      }
+    ]
+  },
+  "encounterRevisions": [
+    {
+      "chapter": 1,
+      "encounter": 2,
+      "opening": "The footprints end before the bend. A translucent figure turns at the sound of your steps and raises an open hand. “Who sent you?”",
+      "stakes": "The Guardian bars the lower gate (G). The party can earn its help, fight, or take the side passage (F).",
+      "resolution": "The Guardian listens before it fights. An honest answer or question about Aldric is enough to start a conversation. It attacks only if attacked or if the party tries to push past after a warning.",
+      "fallback": "The side passage at F bypasses the gate. A scratched route gives the party the essential lead. The detour costs time and alerts Aldric.",
+      "replaceRolls": true,
+      "choiceId": "CH1-C2",
+      "choiceConsequence": "Reach the interior by earning the Guardian’s help, opening the lower gate after a fight, or taking the side passage at a cost. Record whether the party promised to look for the lantern keeper.",
+      "notes": [
+        {
+          "label": "What the Guardian remembers",
+          "text": "Aldric brought oil to the gate. The Guardian’s sister lit the lantern and opened the lower gate for him on the night of the betrayal. The Guardian remembers her face and has forgotten her name. It points out a loose stone beside the bend."
+        },
+        {
+          "label": "Under the loose stone",
+          "text": "Give the party a charcoal sketch signed A. The sketch traces the broken-chain route to the lower gate and shows its square recess. The arch mural at A labels the crown route as the courtyard and the broken-chain route as the lower path."
+        },
+        {
+          "label": "The seal offer",
+          "text": "When shown the sketch, the Guardian offers an iron seal if the party promises to look for the old lantern keeper’s name. No roll is needed for a sincere promise. If they decline, let them keep the sketch and offer the side passage as another route."
+        },
+        {
+          "label": "Set the puzzle difficulty",
+          "text": "At 0–0, the Guardian hands over the broken-chain seal and tells the party to point its chipped corner toward the bell tower. At 5–5, it identifies the seal and lets players work out its orientation. At 10–10, it lends two square seals, one stamped with a crown and one with a broken chain. The Guardian lets the party choose which goes in the recess."
+        },
+        {
+          "label": "The lower gate at G",
+          "text": "Both seals physically fit. Only the broken-chain seal opens this gate. On the stone rim, a worn inscription reads “Set the break where the bell can hear it.” The chain seal has a chipped corner. Point that corner toward the bell tower, visible uphill. The mural gives the route, the sketch confirms the gate, and the rim gives the orientation."
+        },
+        {
+          "label": "Wrong attempt or combat",
+          "text": "A wrong seal or orientation leaves the gate shut. On the first failed attempt, a hollow knock alerts Aldric. Offer the side passage if the group abandons the lock. If the Guardian is defeated, the seal pouch remains in the crack beside the loose stone. Use the specter stat block for combat."
+        }
+      ],
+      "chapterAnswer": "The courtyard mural leads to the concealed chamber. On the lower path, learn about the gate from the Guardian and Aldric’s sketch, then use the broken-chain seal with the chipped corner facing the bell tower. Bargaining and fighting can both provide the seal.",
+      "chapterFallback": "Take the side passage at F to recover the essential route clue and bypass the lower gate. The detour costs time and alerts Aldric.",
+      "deductionOverrides": [
+        {
+          "label": "D2",
+          "text": "The tracks lead to the Guardian and the lower gate. The Guardian knows about Aldric and can be approached in conversation, fought, or bypassed through the side passage."
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "encounter": 1,
+      "notes": [
+        {
+          "label": "When to show the illustration",
+          "text": "As the party passes a lantern-lit wall, describe one shadow briefly holding its old pose after the person moves. Show the Hall of Echoes reveal when someone looks at the wall. Keep the explanation for later clues."
+        },
+        {
+          "label": "Pay off the promise",
+          "text": "A charred gatekeeper roster in the Hall of Echoes names Mara as the lantern keeper. If the party promised to look for the name, a familiar echo directs them to the roster before the next check. They can bring the name back after the adventure. The roster remains available to anyone who searches the hall."
+        },
+        {
+          "label": "Carry the actual outcome forward",
+          "text": "If the party bargained with the Guardian, their agreement still stands. Ignore any draft assumption that they fought it or inherited its curse. If they fought, use the lingering curse in the outline. If they took the side passage, Aldric has been alerted."
+        }
+      ],
+      "carryoverOverrides": [
+        {
+          "label": "CH1-C2",
+          "text": "If the party bargained, the Guardian keeps its agreement and the party can look for Mara. If they fought it, its lingering curse may complicate the Hall. If they used the side passage, Aldric is alert."
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "encounter": 2,
+      "notes": [
+        {
+          "label": "When to show the illustration",
+          "text": "Show the reliquary close-up when the group can see the front of the chest. The broken chain, key, and crown are visible. Let players compare them with what they already found, and keep the contents concealed."
+        }
+      ]
+    }
+  ],
+  "embeddedAudioFolder": "audio",
+  "audioCues": [
+    {
+      "chapter": 1,
+      "encounter": 1,
+      "title": "Distant bell",
+      "fileName": "01-distant-bell.wav",
+      "trigger": "Play once when someone first brushes the moss from the mural."
+    },
+    {
+      "chapter": 1,
+      "encounter": 2,
+      "title": "Stone scrape",
+      "fileName": "02-stone-scrape.wav",
+      "trigger": "Play when the party nears the lower-path bend. Let the clip go quiet before showing the Guardian. Skip it if the party takes the courtyard route."
+    },
+    {
+      "chapter": 2,
+      "encounter": 1,
+      "title": "Extra footstep",
+      "fileName": "03-extra-footstep.wav",
+      "trigger": "Play as the party slows in the hall. Stop speaking for the pause between the first steps and the late echo. Then ask what they do."
+    }
+  ]
+}

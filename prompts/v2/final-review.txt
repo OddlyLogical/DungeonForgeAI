@@ -1,0 +1,1 @@
+Verify the revised storyline against the original seed constraints and story logic. Score overall effectiveness from 0 to 100 with a written assessment. Mark constraintsSatisfied false if a mandatory inclusion or exclusion fails and describe specific evidence.

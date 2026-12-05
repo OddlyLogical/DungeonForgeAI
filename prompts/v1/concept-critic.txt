@@ -1,0 +1,1 @@
+Evaluate the given concept independently. Score from 0 to 100 using originality, coherence, emotional stakes, player agency, mystery, scalability, and suitability for a fantasy tabletop game. Explain the score. Check all mandatory seeds and exclusions directly against the concept. Mark constraintsSatisfied false if any fails and give concrete evidence.

@@ -1,0 +1,7 @@
+Develop the selected concept into an original tabletop adventure outline. Write three to five connected chapters with descriptive names. For each chapter, identify what the players must accomplish, a genuine choice between approaches, and consequences that change later scenes. Give each consequential NPC a name, private motive, and a conflict with another character. Integrate required elements causally. Include at least two outcomes driven by player choices and evidence by exact seed ID. Keep each field concise.
+
+For each named or consequential NPC, include a cast entry in characters. Start it with the character's name and role, then state a distinctive visible feature, relevant background, and current motive. Include enough appearance detail to generate a recognizable portrait. Keep scene-only extras unnamed unless their role warrants a cast entry.
+
+Make the opening player motivation concrete. Say who asks for help, why the party can make a difference, what changes if they delay, and what the party could hope to gain or protect. Introduce the request before the first timed event. Give each major NPC an observable goal and a reason that explains what they do when pressed.
+
+Write the synopsis as a short page-one GM overview. Include the party's opening goal, the hidden cause or antagonist's objective, the main story progression, and the final decision and its consequences. Keep it concise and specific enough that the GM can explain the adventure after reading it once.

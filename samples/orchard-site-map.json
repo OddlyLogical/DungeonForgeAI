@@ -1,0 +1,16 @@
+{
+  "title": "Orchard Gate Approach",
+  "entrance": "road",
+  "landmarks": [
+    { "id": "road", "name": "Harvest Road" },
+    { "id": "corn", "name": "Lantern Rows", "gmMarker": "Encounter: a straw bailiff watches the path." },
+    { "id": "gate", "name": "Orchard Gate", "required": true, "gmMarker": "Trap: the ribbon tightens when the Rider arrives." },
+    { "id": "tunnel", "name": "Old Root Tunnel", "hidden": true, "gmMarker": "Secret shortcut below the orchard wall." }
+  ],
+  "routes": [
+    { "from": "road", "to": "corn" },
+    { "from": "corn", "to": "gate" },
+    { "from": "road", "to": "tunnel", "secret": true },
+    { "from": "tunnel", "to": "gate", "secret": true }
+  ]
+}
